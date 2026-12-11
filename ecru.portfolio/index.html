@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecru — Portfolio 2026 | 魅力に寄り添うデザイン。</title>
+  <meta name="description" content="Ecru — 魅力に寄り添うデザイン。上品さ・やさしさ・誠実さに、遊び心と洗練された世界観を添えたクリエイティブポートフォリオ。">
+
+  <!-- Google Fonts: エディトリアルセリフ体 & 洗練された日本語タイポグラフィ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       ヘッダー (洗練されたブランドナビゲーション & メインロゴ)
+       ========================================================= -->
+  <header class="site-header" id="header">
+    <div class="header-inner container">
+      
+      <!-- メインロゴ（Ecru フレームロゴ + 右側 Portfolio / 2026） -->
+      <a href="#hero" class="brand-logo" aria-label="Ecru ホームへ">
+        <div class="brand-logo-mark">
+          <span class="logo-word">Ecru</span>
+        </div>
+        <div class="brand-logo-sub">
+          <span class="sub-text">Portfolio</span>
+          <span class="sub-year">2026</span>
+        </div>
+      </a>
+
+      <!-- ナビゲーションメニュー -->
+      <nav class="site-nav" aria-label="主要ナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link"><span class="nav-num">01</span>私について</a></li>
+          <li><a href="#works" class="nav-link"><span class="nav-num">02</span>制作作品</a></li>
+          <li><a href="#skills" class="nav-link"><span class="nav-num">03</span>スキル</a></li>
+          <li><a href="#contact" class="nav-link nav-btn">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+      <!-- スマートフォン用メニューボタン -->
+      <button class="mobile-menu-toggle" id="menuToggle" aria-label="メニューを開閉" aria-expanded="false">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+
+    <!-- スマートフォン用メニュー -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link"><span class="nav-num">01</span>私について</a></li>
+        <li><a href="#works" class="mobile-nav-link"><span class="nav-num">02</span>制作作品</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span class="nav-num">03</span>スキル</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="nav-num">04</span>お問い合わせ</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- =========================================================
+         A. Hero セクション
+         【STEP 1：四角い枠を取り除き、純白の広やかな空間に人物が溶け込む構成】
+         ========================================================= -->
+    <section class="hero-section" id="hero">
+      
+      <!-- 背景の淡いパステルアクセント -->
+      <div class="hero-accent-circle circle-powder-blue" aria-hidden="true"></div>
+      <div class="hero-accent-circle circle-butter-yellow" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        
+        <!-- 左側：メッセージとエディトリアル見出し（既存デザインを完全に維持） -->
+        <div class="hero-content">
+          <div class="hero-badge-wrap">
+            <span class="hero-edition-tag">Portfolio 2026</span>
+            <span class="hero-tag-dot"></span>
+            <span class="hero-status-pill">Web制作・デザイン学習中</span>
+          </div>
+
+          <h1 class="hero-heading">
+            <span class="heading-en">Nurturing Individuality, Designing with Care.</span>
+            <span class="heading-jp">魅力に寄り添う<br class="sp-only">デザイン。</span>
+          </h1>
+
+          <p class="hero-lead">
+            ヒトやモノが秘めている固有の美しさを静かに見つめ、丁寧に形にする。<br>
+            事務や商品管理で培った「整える誠実さ」と、地域PRや観光案内で磨いた「届けるやさしさ」を土台に、
+            心地よく心に響くデジタル表現を目指しています。
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="cta-link-primary" id="btnWalkToWorks">
+              <span class="link-label">作品へ歩いて進む</span>
+              <span class="link-arrow-circle">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M7 1.5V12.5M7 12.5L12 7.5M7 12.5L2 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <a href="#about" class="cta-link-secondary">私について知る</a>
+          </div>
+
+          <!-- 操作コントロールバー -->
+          <div class="walker-control-bar">
+            <span class="ctrl-indicator-dot"></span>
+            <span class="ctrl-caption">画面をクリックすると、人物がその場所へしなやかに歩いて向かいます</span>
+            <button type="button" class="ctrl-mode-toggle" id="btnAutoWalkToggle" title="自由なお散歩のオン/オフ">
+              自動お散歩：<span id="autoWalkLabel">ON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側：四角い枠を取り除いた広やかなオープンプラットフォーム
+             人物が背景に溶け込み、純白の空間を自由に歩くステージ -->
+        <div class="hero-open-stage" id="heroOpenStage">
+          
+          <!-- 洗練されたフロアガイドライン -->
+          <div class="stage-open-floor" aria-hidden="true">
+            <span class="floor-guide-label">RUNWAY — Ecru 2026</span>
+            <div class="floor-line"></div>
+          </div>
+
+          <!-- 足元から広がるパステルブルーのインクキャンバス -->
+          <div class="stage-ink-canvas" id="stageInkCanvas" aria-hidden="true"></div>
+
+          <!-- =========================================================
+               【STEP 2：本格的な関節構造を持つスタイリッシュなオリジナル人物】
+               太もも・膝・すね・足首が連動し、膝が自然に曲がるウォークサイクル
+               ========================================================= -->
+          <div class="runway-walker-entity" id="mainWalker" role="img" aria-label="画面を優雅に歩くスタイリッシュな女性のオリジナルシルエット">
+            
+            <!-- 足元の自然なアンビエントシャドウ -->
+            <div class="walker-ambient-shadow" id="walkerShadow"></div>
+
+            <!-- 人物SVG本体（太もも・膝・すね・足首の階層関節構造） -->
+            <svg class="walker-character-svg" viewBox="0 0 180 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="capeGrad" x1="70" y1="50" x2="110" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#F2EFE9"/>
+                </linearGradient>
+              </defs>
+
+              <!-- 1. 奥の腕（背後でしなやかにスイング） -->
+              <g class="joint-arm-back" id="jointArmBack">
+                <path d="M 85 70 Q 72 98 62 125" stroke="#292929" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- 2. 【奥の脚】：股関節 ＞ 太もも ＞ 膝 ＞ すね ＞ 靴 の関節階層 -->
+              <g class="joint-hip-back" id="jointHipBack">
+                <!-- 奥の大腿部（太もも） -->
+                <path d="M 86 142 Q 78 178 74 205" stroke="#292929" stroke-width="2.6" stroke-linecap="round"/>
+                <!-- 奥の下腿部（膝から下・すね・ポインテッドトゥの靴） ※膝で屈曲可能 -->
+                <g class="joint-knee-back" id="jointKneeBack">
+                  <path d="M 74 205 Q 70 236 66 265" stroke="#292929" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- 先の尖ったポインテッドトゥの靴（チャコール） -->
+                  <path d="M 66 265 L 46 270 C 40 271, 45 274, 68 271 Z" fill="#292929"/>
+                </g>
+              </g>
+
+              <!-- 3. 胴体・頭部・コート・スカーフ（歩行時に自然に上下バウンス） -->
+              <g class="joint-torso" id="jointTorso">
+                <!-- Aラインのケープコート（風をはらむ優美なドレープ） -->
+                <path d="M 86 68 C 70 95, 55 128, 48 158 C 72 153, 102 156, 124 160 C 118 126, 104 92, 92 68 Z" 
+                      fill="url(#capeGrad)" stroke="#292929" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- ボタンライン -->
+                <line x1="88" y1="74" x2="91" y2="152" stroke="rgba(41, 41, 41, 0.25)" stroke-width="1.3"/>
+                <circle cx="89" cy="100" r="1.8" fill="#292929"/>
+                <circle cx="90" cy="125" r="1.8" fill="#292929"/>
+
+                <!-- 首元と淡いバターイエローのスカーフ -->
+                <path d="M 85 54 L 87 68" stroke="#292929" stroke-width="2"/>
+                <ellipse cx="87" cy="66" rx="8" ry="5" fill="#F5EBCB" stroke="#292929" stroke-width="1.2"/>
+                <path d="M 84 68 Q 74 82 72 96" stroke="#F5EBCB" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- 頭部（優美な横顔） -->
+                <ellipse cx="89" cy="46" rx="8" ry="11" fill="#FFFFFF" stroke="#292929" stroke-width="1.8"/>
+                
+                <!-- つば広キャペリンハット（チャコール） -->
+                <ellipse cx="89" cy="40" rx="28" ry="8" fill="#292929"/>
+                <path d="M 75 39 C 75 25, 103 25, 103 39 Z" fill="#292929"/>
+                <rect x="76" y="37" width="26" height="2.5" fill="#E5EFF4"/>
+              </g>
+
+              <!-- 4. 【手前の脚】：股関節 ＞ 太もも ＞ 膝 ＞ すね ＞ 靴 の関節階層 -->
+              <g class="joint-hip-front" id="jointHipFront">
+                <!-- 手前の大腿部（太もも） -->
+                <path d="M 94 140 Q 104 176 112 204" stroke="#292929" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- 手前の下腿部（膝から下・すね・ポインテッドトゥの靴） ※膝でしなやかに屈曲 -->
+                <g class="joint-knee-front" id="jointKneeFront">
+                  <path d="M 112 204 Q 118 235 124 266" stroke="#292929" stroke-width="2.6" stroke-linecap="round"/>
+                  <!-- 先の尖ったポインテッドトゥの靴（チャコール） -->
+                  <path d="M 124 266 L 146 271 C 152 273, 148 275, 123 273 Z" fill="#292929"/>
+                  <!-- インソールのアクセント（淡いバターイエロー） -->
+                  <ellipse cx="131" cy="268" rx="4" ry="1.4" fill="#F5EBCB"/>
+                </g>
+              </g>
+
+              <!-- 5. 手前の腕（クラッチバッグを持って優雅にスイング） -->
+              <g class="joint-arm-front" id="jointArmFront">
+                <path d="M 89 72 Q 106 98 114 126" stroke="#292929" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- クラッチバッグ（淡いパウダーブルー #E5EFF4） -->
+                <rect x="105" y="122" width="18" height="12" rx="1.5" fill="#E5EFF4" stroke="#292929" stroke-width="1.5"/>
+                <line x1="105" y1="127" x2="123" y2="127" stroke="#292929" stroke-width="0.8"/>
+              </g>
+            </svg>
+
+          </div>
+
+          <!-- 吹き出し -->
+          <div class="walker-speech-bubble" id="walkerSpeechBubble">
+            <span class="bubble-text">歩行中…</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- スクロール誘導 -->
+      <a href="#works" class="hero-scroll-cue" aria-label="作品一覧へスクロール">
+        <span class="cue-label">SCROLL</span>
+        <span class="cue-bar"></span>
+      </a>
+    </section>
+
+
+    <!-- =========================================================
+         B. Works セクション (制作作品 3点)
+         ========================================================= -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        
+        <div class="section-watermark" aria-hidden="true">WORKS</div>
+
+        <div class="section-heading-cluster">
+          <div class="section-tag-row">
+            <span class="tag-num">01</span>
+            <span class="tag-divider">—</span>
+            <span class="tag-category">Selected Works</span>
+          </div>
+          <h2 class="cluster-title">制作作品</h2>
+          <p class="cluster-desc">
+            地域の魅力や作り手の温もりに焦点を当てた、自主制作プロジェクトです。<br>
+            確かなステップを一歩ずつ積み重ねながら構想を進めています。
+          </p>
+        </div>
+
+        <!-- 作品エディトリアル・ショーケース -->
+        <div class="works-showcase">
+          
+          <!-- 作品 01: 観光Webサイト -->
+          <article class="work-feature-row" id="workCard1">
+            <div class="work-visual-box">
+              <div class="visual-canvas canvas-travel">
+                <div class="art-layer">
+                  <svg viewBox="0 0 280 180" fill="none" class="feature-artwork-svg">
+                    <rect width="280" height="180" fill="#FFFFFF"/>
+                    <circle cx="210" cy="65" r="38" fill="#E5EFF4"/>
+                    <circle cx="220" cy="55" r="14" fill="#F5EBCB"/>
+                    <path d="M20 150 Q 80 80, 150 125 T 260 90 L 260 170 L 20 170 Z" fill="rgba(41, 41, 41, 0.04)"/>
+                    <path d="M30 160 Q 110 110, 180 145 T 270 120" stroke="#292929" stroke-width="1.8" stroke-linecap="round"/>
+                    <line x1="40" y1="168" x2="240" y2="168" stroke="rgba(41, 41, 41, 0.15)" stroke-width="1"/>
+                  </svg>
+                </div>
+                <div class="status-overlay-tag">自主制作・構想中</div>
+              </div>
+            </div>
+
+            <div class="work-editorial-meta">
+              <div class="work-num-watermark">01</div>
+              <span class="work-genre">Web Site / Concept Work</span>
+              <h3 class="work-name">地域の息づかいを伝える観光Webサイト</h3>
+              <p class="work-summary">
+                観光案内や地域PRの経験を活かし、有名な観光名所だけでなく、その土地の澄んだ空気や暮らす人々の温かさを静かに深く届けるWebサイトの企画・設計です。
+              </p>
+
+              <div class="work-spec-table">
+                <div class="spec-cell">
+                  <span class="cell-label">制作目的</span>
+                  <span class="cell-val">地域のファンを増やし、訪れたくなる情報設計の探求</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">担当範囲</span>
+                  <span class="cell-val">情報設計 / 構成案 / 画面デザイン / コーディング</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">使用ツール</span>
+                  <span class="cell-val">Figma / HTML5 / CSS3 / JavaScript</span>
+                </div>
+              </div>
+
+              <div class="work-action-box">
+                <span class="work-status-text">※ 準備が整い次第、順次公開予定です</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 02: 特産品紹介サイト -->
+          <article class="work-feature-row reverse" id="workCard2">
+            <div class="work-visual-box">
+              <div class="visual-canvas canvas-product">
+                <div class="art-layer">
+                  <svg viewBox="0 0 280 180" fill="none" class="feature-artwork-svg">
+                    <rect width="280" height="180" fill="#FFFFFF"/>
+                    <rect x="70" y="30" width="140" height="120" rx="4" fill="#FFFFFF" stroke="rgba(41, 41, 41, 0.1)"/>
+                    <rect x="95" y="50" width="90" height="80" rx="2" fill="#FAF8F2"/>
+                    <circle cx="140" cy="85" r="22" fill="#F5EBCB"/>
+                    <circle cx="140" cy="85" r="14" fill="#E5EFF4"/>
+                    <line x1="110" y1="118" x2="170" y2="118" stroke="#292929" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="status-overlay-tag">自主制作・構想中</div>
+              </div>
+            </div>
+
+            <div class="work-editorial-meta">
+              <div class="work-num-watermark">02</div>
+              <span class="work-genre">Product Site / Storytelling</span>
+              <h3 class="work-name">特産品の背景と作り手を届ける商品紹介サイト</h3>
+              <p class="work-summary">
+                特産品の発送業務や商品提案に携わった経験を土台に、生産者のこだわりや素材の良さがまっすぐ買い手に届くストーリー重視のプロダクトページです。
+              </p>
+
+              <div class="work-spec-table">
+                <div class="spec-cell">
+                  <span class="cell-label">制作目的</span>
+                  <span class="cell-val">商品の物語を正しく伝え、贈答品としても選びやすい導線づくり</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">担当範囲</span>
+                  <span class="cell-val">構成案 / ビジュアルデザイン / UI設計</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">使用ツール</span>
+                  <span class="cell-val">Figma / HTML5 / CSS3</span>
+                </div>
+              </div>
+
+              <div class="work-action-box">
+                <span class="work-status-text">※ 準備が整い次第、順次公開予定です</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 03: 小さなお店のホームページ -->
+          <article class="work-feature-row" id="workCard3">
+            <div class="work-visual-box">
+              <div class="visual-canvas canvas-shop">
+                <div class="art-layer">
+                  <svg viewBox="0 0 280 180" fill="none" class="feature-artwork-svg">
+                    <rect width="280" height="180" fill="#FFFFFF"/>
+                    <path d="M60 140 V75 L140 35 L220 75 V140 H60 Z" fill="#FFFFFF" stroke="rgba(41, 41, 41, 0.15)" stroke-width="1.5"/>
+                    <rect x="115" y="90" width="50" height="50" fill="#E5EFF4"/>
+                    <line x1="140" y1="90" x2="140" y2="140" stroke="#292929" stroke-width="1.2"/>
+                    <circle cx="140" cy="62" r="6" fill="#F5EBCB"/>
+                  </svg>
+                </div>
+                <div class="status-overlay-tag">自主制作・構想中</div>
+              </div>
+            </div>
+
+            <div class="work-editorial-meta">
+              <div class="work-num-watermark">03</div>
+              <span class="work-genre">Brand Site / Architecture</span>
+              <h3 class="work-name">小さなお店を想定した温もりのあるブランドサイト</h3>
+              <p class="work-summary">
+                街の小さなカフェやアトリエを想定したホームページ。営業時間や場所などの必須情報を迷わず見つけられる配慮と、店主の温かい世界観を両立させます。
+              </p>
+
+              <div class="work-spec-table">
+                <div class="spec-cell">
+                  <span class="cell-label">制作目的</span>
+                  <span class="cell-val">訪問者が安心感を持って訪れられる、親切で誠実な情報提供</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">担当範囲</span>
+                  <span class="cell-val">情報設計 / デザインカンプ制作 / コーディング</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="cell-label">使用ツール</span>
+                  <span class="cell-val">Figma / HTML5 / CSS3 / JavaScript</span>
+                </div>
+              </div>
+
+              <div class="work-action-box">
+                <span class="work-status-text">※ 準備が整い次第、順次公開予定です</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="works-honest-note">
+          <p>
+            ※ 上記の作品はすべて現在構想・制作を進めている自主制作です。
+            実在しないクライアントや実績を偽ることはせず、確かなステップを一歩ずつ積み重ねています。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         C. About セクション（私について）
+         ========================================================= -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        
+        <div class="section-watermark" aria-hidden="true">ABOUT</div>
+
+        <div class="about-editorial-layout">
+          
+          <div class="about-narrative">
+            <div class="section-tag-row">
+              <span class="tag-num">02</span>
+              <span class="tag-divider">—</span>
+              <span class="tag-category">Background & Value</span>
+            </div>
+
+            <h2 class="narrative-heading">
+              「整える誠実さ」と「届けるやさしさ」で、<br>
+              ヒトやモノの魅力を美しく形にします。
+            </h2>
+
+            <div class="narrative-body">
+              <p>
+                これまでに、商品管理や事務、特産品の発送といった「正確に情報を整理し、ミスなく物事を整える仕事」から、
+                商品提案やポスター制作、観光案内、地域PRなどの「ヒトやモノが秘める魅力を言葉とビジュアルで届ける仕事」まで、
+                現場の生きたコミュニケーションを重ねてきました。
+              </p>
+              <p>
+                相手の目線に立って物事を分かりやすく紐解く力と、細部にまで気を配る誠実さは、
+                現在取り組んでいるWeb制作やデザインの学びにおいても、最も大切にしている土台です。
+              </p>
+              <p>
+                単にWebサイトを作るだけに留まらず、情報発信、商品提案、デジタルサポートなど、
+                お困りごとに合わせて柔軟に寄り添えるパートナーでありたいと考えています。
+              </p>
+            </div>
+
+            <div class="editorial-values-list">
+              <div class="value-node">
+                <span class="value-serial">I.</span>
+                <div class="value-content">
+                  <h3 class="value-title">誠実な情報整理</h3>
+                  <p class="value-text">事務や商品管理の経験を礎に、見やすく迷わせない確実な構成を設計します。</p>
+                </div>
+              </div>
+
+              <div class="value-node">
+                <span class="value-serial">II.</span>
+                <div class="value-content">
+                  <h3 class="value-title">魅力の丁寧な抽出</h3>
+                  <p class="value-text">観光案内や地域PRの視点を活かし、その人・モノにしかない良さを汲み取ります。</p>
+                </div>
+              </div>
+
+              <div class="value-node">
+                <span class="value-serial">III.</span>
+                <div class="value-content">
+                  <h3 class="value-title">甘すぎない上質な表現</h3>
+                  <p class="value-text">過度な装飾に頼らず、上品さと遊び心が心地よく同居する世界観をつくります。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-timeline-panel">
+            <div class="panel-inner">
+              <div class="panel-header">
+                <span class="panel-title-en">Experience & Learning</span>
+                <span class="panel-sub-jp">これまでの実務とこれからの挑戦</span>
+              </div>
+
+              <div class="experience-block">
+                <h4 class="block-label">実務で培った経験</h4>
+                <div class="skill-pills-flow">
+                  <span class="pill-item">商品管理</span>
+                  <span class="pill-item">商品提案</span>
+                  <span class="pill-item">事務業務</span>
+                  <span class="pill-item">ポスター制作</span>
+                  <span class="pill-item">特産品の発送</span>
+                  <span class="pill-item">観光案内</span>
+                  <span class="pill-item">地域PR業務</span>
+                </div>
+                <p class="block-note">
+                  現場で「どうすれば相手に一番届くか」を常に考え抜いてきた経験が、私のデザインの原点です。
+                </p>
+              </div>
+
+              <div class="learning-block">
+                <div class="learning-badge">
+                  <span class="badge-dot"></span>
+                  <span>現在進行形の実践</span>
+                </div>
+                <h4 class="block-label">デジタル・Webスキルの学習</h4>
+                <p class="block-note">
+                  HTML/CSSのセマンティックな設計、JavaScriptによる心地よい操作性、Figmaによるワイヤーフレーム・UIデザインを継続的に習得中です。
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         D. Skills セクション（スキル & 学び）
+         ========================================================= -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        
+        <div class="section-watermark" aria-hidden="true">SKILLS</div>
+
+        <div class="section-heading-cluster">
+          <div class="section-tag-row">
+            <span class="tag-num">03</span>
+            <span class="tag-divider">—</span>
+            <span class="tag-category">Capability & Study</span>
+          </div>
+          <h2 class="cluster-title">スキル & 得意なこと</h2>
+          <p class="cluster-desc">
+            現在注力して学んでいる制作スキルと、日々の実務の中で培ってきた実践力を整理しています。
+          </p>
+        </div>
+
+        <div class="skills-asymmetry-grid">
+          
+          <div class="skill-category-block highlight-learning">
+            <div class="block-top">
+              <span class="category-status-tag status-now">現在注力して学習中</span>
+              <h3 class="category-name">Web制作 & UIデザイン</h3>
+            </div>
+            
+            <div class="skill-items-stack">
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>HTML5 / CSS3</strong>
+                  <span class="skill-level-text">マークアップ / レスポンシブ設計</span>
+                </div>
+                <p class="skill-explain">
+                  意味のある構造化と、スマートフォンやPCなど画面サイズに応じた崩れのないレイアウトを習得中です。
+                </p>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>JavaScript</strong>
+                  <span class="skill-level-text">基礎的なUI・アニメーション制御</span>
+                </div>
+                <p class="skill-explain">
+                  メニュー開閉やスムーズスクロール、心地よいマイクロインタラクションの実装を学んでいます。
+                </p>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>Figma</strong>
+                  <span class="skill-level-text">ワイヤーフレーム / デザイン設計</span>
+                </div>
+                <p class="skill-explain">
+                  余白とタイポグラフィの美しさにこだわったデザインカンプの制作・プロトタイピングを行っています。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category-block">
+            <div class="block-top">
+              <span class="category-status-tag status-exp">実務経験あり</span>
+              <h3 class="category-name">表現 & オペレーション</h3>
+            </div>
+
+            <div class="skill-items-stack">
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>ポスター制作 / 販促物</strong>
+                  <span class="skill-level-text">情報の視覚化・優先順位の整理</span>
+                </div>
+                <p class="skill-explain">
+                  見る人の視線誘導を考え、伝えたい核心がまっすぐ届くビジュアルレイアウトの経験があります。
+                </p>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>商品管理 / 特産品発送</strong>
+                  <span class="skill-level-text">正確な管理・丁寧な品質意識</span>
+                </div>
+                <p class="skill-explain">
+                  品物を大切に扱い、受け取り手の気持ちに寄り添った梱包やスケジュール管理を徹底してきました。
+                </p>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>事務業務 / データ整理</strong>
+                  <span class="skill-level-text">迅速で確実な情報マネジメント</span>
+                </div>
+                <p class="skill-explain">
+                  複雑な情報を漏れなく整理し、スムーズに業務を進行させるバックオフィス力を有しています。
+                </p>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name-col">
+                  <strong>観光案内 / 地域PR</strong>
+                  <span class="skill-level-text">傾聴と温かなコミュニケーション</span>
+                </div>
+                <p class="skill-explain">
+                  地域の隠れた魅力を分かりやすい言葉で伝え、相手の期待に応える対話力を大切にしています。
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         E. Contact セクション（お問い合わせ）
+         ========================================================= -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        
+        <div class="section-watermark" aria-hidden="true">CONTACT</div>
+
+        <div class="contact-stationery-card">
+          
+          <div class="stationery-header">
+            <div class="section-tag-row">
+              <span class="tag-num">04</span>
+              <span class="tag-divider">—</span>
+              <span class="tag-category">Get in Touch</span>
+            </div>
+            <h2 class="stationery-title">お問い合わせ</h2>
+            <p class="stationery-lead">
+              Web制作やデザインのご相談、サポート業務についてのご質問など、お気軽にお声がけください。<br>
+              丁寧かつ誠実にお返事させていただきます。
+            </p>
+          </div>
+
+          <div class="stationery-grid">
+            
+            <div class="stationery-info">
+              <h3 class="info-headline">Contact Information</h3>
+              <p class="info-note">
+                ※ 現時点では提出用の初版のため、連絡先は公開準備中としております。
+              </p>
+
+              <dl class="contact-meta-dl">
+                <div class="meta-row">
+                  <dt>メールアドレス</dt>
+                  <dd>準備中（例: yourname@example.com）</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>対応可能な業務</dt>
+                  <dd>Web制作・デザイン補助 / 事務・データ整理 / 情報発信サポート 等</dd>
+                </div>
+                <div class="meta-row">
+                  <dt>活動形態</dt>
+                  <dd>リモート対応可能</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="stationery-form-wrap">
+              <form class="stationery-form" id="contactForm" novalidate>
+                <div class="form-field">
+                  <label for="formName" class="field-label">お名前 <span class="label-req">必須</span></label>
+                  <input type="text" id="formName" name="name" class="field-input" placeholder="例：山田 太郎" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="formEmail" class="field-label">メールアドレス <span class="label-req">必須</span></label>
+                  <input type="email" id="formEmail" name="email" class="field-input" placeholder="例：sample@example.com" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="formType" class="field-label">ご相談内容の種別</label>
+                  <select id="formType" name="type" class="field-select">
+                    <option value="general">一般的なお問い合わせ</option>
+                    <option value="web">Web制作・デザインについて</option>
+                    <option value="support">事務・デジタルサポートについて</option>
+                    <option value="other">その他</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="formMessage" class="field-label">メッセージ <span class="label-req">必須</span></label>
+                  <textarea id="formMessage" name="message" rows="5" class="field-textarea" placeholder="お気軽にご記入ください" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-action-btn">
+                  <span>送信内容を確認する</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M1 7H13M13 7L7 1M13 7L7 13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="form-feedback-message" id="formStatus" role="status"></div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =========================================================
+       F. Footer（フッター）
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <div class="footer-upper">
+        <!-- ロゴ -->
+        <a href="#hero" class="brand-logo footer-logo" aria-label="Ecru ホームへ">
+          <div class="brand-logo-mark">
+            <span class="logo-word">Ecru</span>
+          </div>
+          <div class="brand-logo-sub">
+            <span class="sub-text">Portfolio</span>
+            <span class="sub-year">2026</span>
+          </div>
+        </a>
+
+        <nav class="footer-navigation" aria-label="フッターリンク">
+          <ul class="footer-nav-list">
+            <li><a href="#hero">トップ</a></li>
+            <li><a href="#about">私について</a></li>
+            <li><a href="#works">制作作品</a></li>
+            <li><a href="#skills">スキル</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-lower">
+        <p class="footer-tagline">魅力に寄り添うデザイン。</p>
+        <p class="footer-copy">&copy; 2026 Ecru. All Rights Reserved.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

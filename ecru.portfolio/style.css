@@ -1,0 +1,1681 @@
+/* =========================================================
+   Ecru — Portfolio 2026
+   Stylesheet: style.css
+   
+   【世界観とデザイン】
+   背景は純白（#FFFFFF）を基調とし、チャコールの線画と控えめなパステルカラー
+   （淡いパウダーブルー #E5EFF4、淡いバターイエロー #F5EBCB）を使用。
+   四角い枠を取り払い、広やかな純白空間で膝をしなやかに曲げて歩くオリジナルキャラクター。
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. デザイン共通変数 (カラーパレット & トークン)
+   --------------------------------------------------------- */
+:root {
+  /* 指定カラーパレット（純白ベース） */
+  --bg-white: #FFFFFF;             /* 純白（メイン背景） */
+  --bg-subtle: #FAFAF8;            /* 極めてわずかな明暗用トーン */
+  --color-charcoal: #292929;       /* チャコールグレー（主線・引き締め・メイン文字） */
+  --color-charcoal-light: #52524E; /* 本文の読みやすいトーン */
+  --color-charcoal-muted: #8E8D88; /* 控えめな補足用トーン */
+  
+  --color-powder-blue: #E5EFF4;    /* 淡いパウダーブルー（インク・アクセント） */
+  --color-butter-yellow: #F5EBCB;  /* 淡いバターイエロー（スカーフ・アクセント） */
+
+  /* 境界線とアンビエントシャドウ（繊細な立体感） */
+  --border-delicate: rgba(41, 41, 41, 0.08);
+  --border-subtle: rgba(41, 41, 41, 0.04);
+  
+  --shadow-soft: 0 10px 30px -10px rgba(41, 41, 41, 0.05);
+  --shadow-float: 0 20px 44px -14px rgba(41, 41, 41, 0.07);
+  --shadow-hover: 0 28px 56px -16px rgba(41, 41, 41, 0.1);
+
+  /* タイポグラフィ */
+  --font-editorial: 'Cormorant Garamond', 'Shippori Mincho', serif;
+  --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-logo: 'Cormorant Garamond', serif;
+
+  /* 余白 */
+  --container-max-width: 1180px;
+  --section-space: 140px;
+  --section-space-sp: 80px;
+
+  /* トランジション */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-smooth: all 0.4s var(--ease-editorial);
+}
+
+/* ---------------------------------------------------------
+   2. リセット & ベース
+   --------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-white);
+  color: var(--color-charcoal);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--color-charcoal-light);
+  background-color: var(--bg-white);
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 高級ファインペーパーの微細な風合い */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--trans-smooth);
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.sp-only {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   3. メインロゴ設計
+   Ecru のロゴマーク + 右側 Portfolio / 2026
+   --------------------------------------------------------- */
+.brand-logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--color-charcoal);
+  transition: var(--trans-smooth);
+}
+
+.brand-logo:hover {
+  opacity: 0.75;
+  transform: translateY(-1px);
+}
+
+.brand-logo-mark {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 48px;
+  height: 44px;
+  border: 1.5px solid var(--color-charcoal);
+  background-color: transparent;
+  padding: 0 12px;
+  box-shadow: 0 4px 12px rgba(41, 41, 41, 0.04);
+}
+
+.brand-logo-mark .logo-word {
+  font-family: var(--font-logo);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--color-charcoal);
+  text-align: center;
+}
+
+.brand-logo-sub {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 20px;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.brand-logo-sub .sub-text {
+  font-family: var(--font-logo);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-charcoal-light);
+}
+
+.brand-logo-sub .sub-year {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--color-charcoal-muted);
+}
+
+/* ---------------------------------------------------------
+   4. ヘッダー & ナビゲーション
+   --------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--trans-smooth);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 84px;
+}
+
+.site-nav .nav-list {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-num {
+  font-family: var(--font-logo);
+  font-size: 0.75rem;
+  color: var(--color-charcoal-muted);
+  letter-spacing: 0.05em;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-charcoal);
+  transition: width 0.3s var(--ease-editorial);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-btn {
+  padding: 8px 22px;
+  border: 1px solid var(--color-charcoal);
+  border-radius: 40px;
+  background-color: transparent;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+.nav-btn::after {
+  display: none;
+}
+
+.nav-btn:hover {
+  background-color: var(--color-charcoal);
+  color: var(--bg-white);
+}
+
+/* モバイルメニューボタン */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 24px;
+  position: relative;
+}
+
+.menu-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-charcoal);
+  position: absolute;
+  left: 0;
+  transition: var(--trans-smooth);
+}
+
+.menu-bar:nth-child(1) { top: 6px; }
+.menu-bar:nth-child(2) { bottom: 6px; }
+
+.mobile-menu-toggle.is-active .menu-bar:nth-child(1) {
+  top: 11px;
+  transform: rotate(45deg);
+}
+.mobile-menu-toggle.is-active .menu-bar:nth-child(2) {
+  bottom: 11px;
+  transform: rotate(-45deg);
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-delicate);
+  padding: 30px 6%;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mobile-nav-link {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------------------------------------------------
+   5. A. Hero セクション
+   純白ベース ＆ 左側タイポグラフィと右側オープンプラットフォーム
+   --------------------------------------------------------- */
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 84px);
+  padding: 60px 0 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-white);
+  overflow: hidden;
+}
+
+.hero-accent-circle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(75px);
+  z-index: 0;
+}
+
+.circle-powder-blue {
+  width: 500px;
+  height: 500px;
+  background-color: var(--color-powder-blue);
+  top: -80px;
+  right: 5%;
+  opacity: 0.6;
+}
+
+.circle-butter-yellow {
+  width: 340px;
+  height: 340px;
+  background-color: var(--color-butter-yellow);
+  bottom: 40px;
+  left: 3%;
+  opacity: 0.45;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.hero-edition-tag {
+  font-family: var(--font-logo);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+.hero-tag-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-charcoal-muted);
+}
+
+.hero-status-pill {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-delicate);
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: var(--color-charcoal-light);
+}
+
+.hero-heading {
+  margin-bottom: 24px;
+}
+
+.heading-en {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--color-charcoal-muted);
+  margin-bottom: 8px;
+}
+
+.heading-jp {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--color-charcoal);
+}
+
+.hero-lead {
+  font-size: 0.96rem;
+  line-height: 2;
+  color: var(--color-charcoal-light);
+  margin-bottom: 34px;
+  max-width: 520px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.cta-link-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-charcoal);
+  color: var(--bg-white);
+  padding: 13px 26px;
+  border: none;
+  border-radius: 40px;
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: var(--trans-smooth);
+}
+
+.link-arrow-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-link-primary:hover {
+  background-color: #111;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.cta-link-secondary {
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  color: var(--color-charcoal);
+  border-bottom: 1px solid var(--color-charcoal);
+  padding-bottom: 2px;
+}
+
+.walker-control-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-delicate);
+  border-radius: 40px;
+  font-size: 0.78rem;
+  color: var(--color-charcoal-light);
+  max-width: 520px;
+}
+
+.ctrl-indicator-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #58A678;
+  display: inline-block;
+  animation: pulseWalk 2s infinite ease-in-out;
+}
+
+@keyframes pulseWalk {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+.ctrl-caption {
+  flex: 1;
+}
+
+.ctrl-mode-toggle {
+  background: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  transition: var(--trans-smooth);
+}
+
+.ctrl-mode-toggle:hover {
+  border-color: var(--color-charcoal);
+}
+
+/* ---------------------------------------------------------
+   6. 【STEP 1：四角い枠を取り除いた広やかなオープンプラットフォーム】
+   --------------------------------------------------------- */
+.hero-open-stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  /* 四角い枠線やoverflow: hiddenを完全撤廃し、画面になじませる */
+  background: transparent;
+  border: none;
+  overflow: visible;
+  cursor: crosshair;
+  user-select: none;
+}
+
+.stage-open-floor {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.floor-guide-label {
+  display: block;
+  font-family: var(--font-logo);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: var(--color-charcoal-muted);
+  margin-bottom: 8px;
+}
+
+.floor-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-delicate);
+  border-bottom: 1px dashed rgba(41, 41, 41, 0.08);
+}
+
+/* 足元から広がるパステルブルーのインクキャンバス */
+.stage-ink-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 歩行中の一歩ごとに残る淡いブルーの足跡 */
+.ink-step-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(229, 239, 244, 0.95) 0%, rgba(229, 239, 244, 0.5) 60%, rgba(229, 239, 244, 0) 80%);
+  animation: stepInkFade 1.3s forwards ease-out;
+  pointer-events: none;
+}
+
+@keyframes stepInkFade {
+  0% { transform: scale(0.2); opacity: 0.95; }
+  40% { transform: scale(1.3); opacity: 0.75; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+
+/* 大きく広がるインク波紋 */
+.ink-burst-wave {
+  position: absolute;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at center, rgba(229, 239, 244, 0.95) 0%, rgba(229, 239, 244, 0.6) 50%, rgba(229, 239, 244, 0) 75%);
+  animation: inkBurstGrow 1.5s forwards var(--ease-editorial);
+  pointer-events: none;
+}
+
+@keyframes inkBurstGrow {
+  0% { transform: scale(0.1) rotate(0deg); opacity: 1; }
+  50% { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; opacity: 0.85; }
+  100% { transform: scale(4.2) rotate(30deg); opacity: 0; }
+}
+
+/* =========================================================
+   7. 【STEP 2：本格的な関節構造を持つオリジナル人物の歩行サイクル】
+   太もも・膝・すね・足首が連動し、膝が自然に曲がるアニメーション
+   ========================================================= */
+.runway-walker-entity {
+  position: absolute;
+  bottom: 40px;
+  left: 20%;
+  width: 90px;
+  height: 150px;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: grab;
+  transform-origin: center bottom;
+  will-change: transform, left;
+  transition: transform 0.25s ease-out;
+}
+
+.runway-walker-entity:active {
+  cursor: grabbing;
+}
+
+/* 足元の自然なアンビエントシャドウ */
+.walker-ambient-shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 8px;
+  background: radial-gradient(ellipse at center, rgba(41, 41, 41, 0.22) 0%, rgba(41, 41, 41, 0) 75%);
+  border-radius: 50%;
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
+.walker-character-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------
+   【歩行アニメーション (@keyframes & パーツ連動)】
+   太もも・膝・すね・足首が連動し、膝が自然にしなる本格的な歩行
+   --------------------------------------------------------- */
+/* 
+   1. 手前の脚（大腿部：股関節を支点にスイング）
+   transform-origin: 94px 140px（股関節の位置）
+*/
+.is-walking .joint-hip-front {
+  animation: hipFrontSwing 0.72s infinite ease-in-out;
+  transform-origin: 94px 140px;
+}
+
+@keyframes hipFrontSwing {
+  0%   { transform: rotate(-22deg); } /* 前へ踏み出し（Contact） */
+  25%  { transform: rotate(-5deg);  } /* 体重が乗る（Down） */
+  50%  { transform: rotate(18deg);  } /* 後ろへ流れる（Push） */
+  75%  { transform: rotate(2deg);   } /* 前へ引き戻し中 */
+  100% { transform: rotate(-22deg); }
+}
+
+/* 
+   2. 手前の脚（下腿部・膝関節：振り出し時に膝が曲がり、着地時に伸びる）
+   transform-origin: 112px 204px（膝関節の位置）
+*/
+.is-walking .joint-knee-front {
+  animation: kneeFrontBend 0.72s infinite ease-in-out;
+  transform-origin: 112px 204px;
+}
+
+@keyframes kneeFrontBend {
+  0%   { transform: rotate(0deg);  } /* 着地時はまっすぐ伸びる */
+  25%  { transform: rotate(6deg);  } /* わずかなクッション */
+  50%  { transform: rotate(8deg);  } /* 後ろで蹴り上げ */
+  70%  { transform: rotate(42deg); } /* 【最重要】前に振り出す際、膝が後ろにクッと曲がる！ */
+  88%  { transform: rotate(15deg); } /* 振り出し完了直前 */
+  100% { transform: rotate(0deg);  } /* 再び伸びて着地 */
+}
+
+/* 
+   3. 奥の脚（大腿部：手前と逆位相でスイング）
+   transform-origin: 86px 142px
+*/
+.is-walking .joint-hip-back {
+  animation: hipBackSwing 0.72s infinite ease-in-out;
+  transform-origin: 86px 142px;
+}
+
+@keyframes hipBackSwing {
+  0%   { transform: rotate(18deg);  } /* 後ろへ流れる（Push） */
+  25%  { transform: rotate(2deg);   }
+  50%  { transform: rotate(-22deg); } /* 前へ踏み出し（Contact） */
+  75%  { transform: rotate(-5deg);  }
+  100% { transform: rotate(18deg);  }
+}
+
+/* 
+   4. 奥の脚（下腿部・膝関節：逆位相で膝が曲がり、着地時に伸びる）
+   transform-origin: 74px 205px
+*/
+.is-walking .joint-knee-back {
+  animation: kneeBackBend 0.72s infinite ease-in-out;
+  transform-origin: 74px 205px;
+}
+
+@keyframes kneeBackBend {
+  0%   { transform: rotate(8deg);  }
+  20%  { transform: rotate(42deg); } /* 【最重要】前に振り出す際、膝がクッと曲がる！ */
+  38%  { transform: rotate(15deg); }
+  50%  { transform: rotate(0deg);  } /* 着地時はまっすぐ伸びる */
+  75%  { transform: rotate(6deg);  }
+  100% { transform: rotate(8deg);  }
+}
+
+/* 5. 手前の腕（クラッチバッグを持って優雅に逆位相スイング） */
+.is-walking .joint-arm-front {
+  animation: armFrontSwing 0.72s infinite ease-in-out;
+  transform-origin: 89px 72px;
+}
+
+@keyframes armFrontSwing {
+  0%   { transform: rotate(16deg); }
+  50%  { transform: rotate(-16deg); }
+  100% { transform: rotate(16deg); }
+}
+
+/* 6. 奥の腕（連動スイング） */
+.is-walking .joint-arm-back {
+  animation: armBackSwing 0.72s infinite ease-in-out;
+  transform-origin: 85px 70px;
+}
+
+@keyframes armBackSwing {
+  0%   { transform: rotate(-16deg); }
+  50%  { transform: rotate(16deg); }
+  100% { transform: rotate(-16deg); }
+}
+
+/* 7. 胴体・頭部の自然な重心バウンス（一歩ごとの上下動） */
+.is-walking .joint-torso {
+  animation: torsoBounceWalk 0.36s infinite ease-in-out alternate;
+}
+
+@keyframes torsoBounceWalk {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-3.8px); }
+}
+
+/* 8. 影の伸縮 */
+.is-walking .walker-ambient-shadow {
+  animation: shadowBounceWalk 0.36s infinite ease-in-out alternate;
+}
+
+@keyframes shadowBounceWalk {
+  0%   { transform: translateX(-50%) scaleX(0.85); opacity: 0.2; }
+  100% { transform: translateX(-50%) scaleX(1.15); opacity: 0.35; }
+}
+
+/* 停止時（優美な呼吸アイドリング） */
+.runway-walker-entity:not(.is-walking) .joint-torso {
+  animation: idleBreathing 3s infinite ease-in-out;
+}
+
+@keyframes idleBreathing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+/* 吹き出し */
+.walker-speech-bubble {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-charcoal);
+  color: var(--bg-white);
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 20;
+}
+
+.walker-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--color-charcoal);
+}
+
+.walker-speech-bubble.is-active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* スクロール誘導 */
+.hero-scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+.cue-label {
+  font-family: var(--font-logo);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--color-charcoal-muted);
+}
+
+.cue-bar {
+  width: 1px;
+  height: 40px;
+  background-color: var(--border-delicate);
+  position: relative;
+  overflow: hidden;
+}
+
+.cue-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-charcoal);
+  animation: cueDown 2.2s infinite ease-in-out;
+}
+
+@keyframes cueDown {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+/* ---------------------------------------------------------
+   8. セクション共通スタイル
+   --------------------------------------------------------- */
+.section {
+  padding: var(--section-space) 0;
+  position: relative;
+  border-top: 1px solid var(--border-delicate);
+  background-color: var(--bg-white);
+}
+
+.section-watermark {
+  position: absolute;
+  top: 40px;
+  right: 5%;
+  font-family: var(--font-editorial);
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 300;
+  color: rgba(41, 41, 41, 0.02);
+  line-height: 0.8;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.section-tag-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tag-num {
+  font-family: var(--font-logo);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: 0.05em;
+}
+
+.tag-divider {
+  color: var(--color-charcoal-muted);
+  opacity: 0.4;
+}
+
+.tag-category {
+  font-family: var(--font-logo);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-charcoal-muted);
+}
+
+.section-heading-cluster {
+  margin-bottom: 70px;
+  max-width: 640px;
+  position: relative;
+  z-index: 1;
+}
+
+.cluster-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.cluster-desc {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: var(--color-charcoal-light);
+}
+
+/* ---------------------------------------------------------
+   9. B. Works セクション
+   --------------------------------------------------------- */
+.works-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+  position: relative;
+  z-index: 1;
+}
+
+.work-feature-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  transition: var(--trans-smooth);
+}
+
+.work-feature-row.reverse {
+  grid-template-columns: 1fr 1.1fr;
+}
+.work-feature-row.reverse .work-visual-box {
+  order: 2;
+}
+.work-feature-row.reverse .work-editorial-meta {
+  order: 1;
+}
+
+.work-visual-box {
+  position: relative;
+}
+
+.visual-canvas {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  border-radius: 2px;
+  padding: 36px;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  overflow: hidden;
+  transition: var(--trans-smooth);
+}
+
+.art-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-artwork-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.status-overlay-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  color: var(--color-charcoal);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+.work-editorial-meta {
+  position: relative;
+  padding: 20px 0;
+}
+
+.work-num-watermark {
+  font-family: var(--font-editorial);
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(41, 41, 41, 0.08);
+  font-weight: 300;
+  margin-bottom: -16px;
+}
+
+.work-genre {
+  display: block;
+  font-family: var(--font-logo);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-charcoal-muted);
+  margin-bottom: 10px;
+}
+
+.work-name {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-charcoal);
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+
+.work-summary {
+  font-size: 0.94rem;
+  line-height: 1.95;
+  color: var(--color-charcoal-light);
+  margin-bottom: 26px;
+}
+
+.work-spec-table {
+  border-top: 1px solid var(--border-delicate);
+  border-bottom: 1px solid var(--border-delicate);
+  padding: 16px 0;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-cell {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  font-size: 0.84rem;
+}
+
+.cell-label {
+  color: var(--color-charcoal-muted);
+  font-weight: 500;
+}
+
+.cell-val {
+  color: var(--color-charcoal);
+}
+
+.work-status-text {
+  font-size: 0.82rem;
+  color: var(--color-charcoal-muted);
+  letter-spacing: 0.06em;
+  font-style: italic;
+}
+
+.works-honest-note {
+  margin-top: 70px;
+  padding: 24px 30px;
+  background-color: var(--bg-subtle);
+  border-left: 2px solid var(--color-charcoal);
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-muted);
+}
+
+/* ---------------------------------------------------------
+   10. C. About セクション
+   --------------------------------------------------------- */
+.about-editorial-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 70px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.narrative-heading {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+
+.narrative-body p {
+  font-size: 0.96rem;
+  line-height: 2.1;
+  color: var(--color-charcoal-light);
+  margin-bottom: 20px;
+}
+
+.editorial-values-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-top: 1px solid var(--border-delicate);
+  padding-top: 36px;
+}
+
+.value-node {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.value-serial {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.value-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 4px;
+}
+
+.value-text {
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-muted);
+}
+
+.about-timeline-panel {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  padding: 44px 36px;
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 120px;
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--border-delicate);
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.panel-title-en {
+  font-family: var(--font-logo);
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+.panel-sub-jp {
+  font-size: 0.78rem;
+  color: var(--color-charcoal-muted);
+}
+
+.experience-block {
+  margin-bottom: 32px;
+}
+
+.block-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 14px;
+}
+
+.skill-pills-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pill-item {
+  font-size: 0.78rem;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-delicate);
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--color-charcoal-light);
+}
+
+.block-note {
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-muted);
+}
+
+.learning-block {
+  background-color: var(--bg-subtle);
+  padding: 24px;
+  border-radius: 2px;
+  border-left: 3px solid var(--color-charcoal);
+  position: relative;
+}
+
+.learning-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  background-color: var(--color-butter-yellow);
+  color: var(--color-charcoal);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-charcoal);
+}
+
+/* ---------------------------------------------------------
+   11. D. Skills セクション
+   --------------------------------------------------------- */
+.skills-asymmetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-category-block {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  padding: 44px 36px;
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--trans-smooth);
+}
+
+.skill-category-block:hover {
+  box-shadow: var(--shadow-float);
+  transform: translateY(-3px);
+}
+
+.skill-category-block.highlight-learning {
+  border-top: 3px solid var(--color-charcoal);
+}
+
+.block-top {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-delicate);
+  padding-bottom: 18px;
+}
+
+.category-status-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.status-now {
+  background-color: var(--color-powder-blue);
+  color: var(--color-charcoal);
+}
+
+.status-exp {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-delicate);
+  color: var(--color-charcoal-light);
+}
+
+.category-name {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: 0.05em;
+}
+
+.skill-items-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-name-col {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.skill-name-col strong {
+  font-size: 0.94rem;
+  color: var(--color-charcoal);
+}
+
+.skill-level-text {
+  font-size: 0.76rem;
+  color: var(--color-charcoal-muted);
+  letter-spacing: 0.05em;
+}
+
+.skill-explain {
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--color-charcoal-light);
+}
+
+/* ---------------------------------------------------------
+   12. E. Contact セクション
+   --------------------------------------------------------- */
+.contact-stationery-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-delicate);
+  padding: 70px 60px;
+  border-radius: 2px;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  z-index: 1;
+}
+
+.stationery-header {
+  margin-bottom: 50px;
+  max-width: 640px;
+}
+
+.stationery-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.stationery-lead {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: var(--color-charcoal-light);
+}
+
+.stationery-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+}
+
+.info-headline {
+  font-family: var(--font-logo);
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+  color: var(--color-charcoal);
+  margin-bottom: 10px;
+}
+
+.info-note {
+  font-size: 0.84rem;
+  color: var(--color-charcoal-muted);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.contact-meta-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meta-row dt {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--color-charcoal-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.meta-row dd {
+  font-size: 0.92rem;
+  color: var(--color-charcoal);
+}
+
+.stationery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.label-req {
+  font-size: 0.68rem;
+  color: var(--color-charcoal);
+  background-color: var(--color-butter-yellow);
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: 6px;
+}
+
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--border-delicate);
+  background-color: var(--bg-subtle);
+  border-radius: 2px;
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  outline: none;
+  border-color: var(--color-charcoal);
+  background-color: var(--bg-white);
+  box-shadow: 0 0 0 1px var(--color-charcoal);
+}
+
+.submit-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 32px;
+  background-color: var(--color-charcoal);
+  color: var(--bg-white);
+  border: none;
+  border-radius: 2px;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--trans-smooth);
+  margin-top: 8px;
+}
+
+.submit-action-btn:hover {
+  background-color: #111;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.form-feedback-message {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  display: none;
+}
+
+.form-feedback-message.is-success {
+  display: block;
+  background-color: var(--color-powder-blue);
+  border-left: 3px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+
+.form-feedback-message.is-error {
+  display: block;
+  background-color: var(--color-butter-yellow);
+  border-left: 3px solid var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+
+/* ---------------------------------------------------------
+   13. F. Footer セクション
+   --------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-charcoal);
+  color: var(--bg-white);
+  padding: 80px 0 40px;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-upper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 32px;
+}
+
+.site-footer .brand-logo {
+  color: var(--bg-white);
+}
+.site-footer .brand-logo-mark {
+  border-color: var(--bg-white);
+}
+.site-footer .brand-logo-mark .logo-word {
+  color: var(--bg-white);
+}
+.site-footer .brand-logo-sub .sub-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+.site-footer .brand-logo-sub .sub-year {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-nav-list a {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-nav-list a:hover {
+  color: var(--bg-white);
+}
+
+.footer-lower {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-tagline {
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+}
+
+/* ---------------------------------------------------------
+   14. レスポンシブ対応 (タブレット・スマホ)
+   --------------------------------------------------------- */
+@media (max-width: 991px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-open-stage {
+    height: 320px;
+  }
+
+  .about-editorial-layout {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .about-timeline-panel {
+    position: static;
+  }
+
+  .work-feature-row,
+  .work-feature-row.reverse {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .work-feature-row.reverse .work-visual-box {
+    order: 0;
+  }
+  .work-feature-row.reverse .work-editorial-meta {
+    order: 0;
+  }
+
+  .skills-asymmetry-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .stationery-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-stationery-card {
+    padding: 44px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--section-space-sp) 0;
+  }
+
+  .sp-only {
+    display: inline;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .footer-upper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .footer-lower {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* ---------------------------------------------------------
+   15. prefers-reduced-motion
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
