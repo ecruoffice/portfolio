@@ -1,0 +1,7 @@
+[build]
+  publish = "ecru.portfolio"
+
+[[redirects]]
+  from = "/ecru.portfolio/*"
+  to = "/:splat"
+  status = 301
